@@ -16,10 +16,7 @@ in
       ({ pkgs, ... }: {
         # Global
         environment = {
-          systemPackages = with pkgs; [
-            git
-            aerospace
-          ];
+          systemPackages = [ pkgs.git ];
           shells = [ pkgs.fish ];
           variables = {
             SSH_SK_PROVIDER = "/usr/local/lib/libsk-libfido2.dylib";
@@ -57,7 +54,7 @@ in
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.users.guibi = { lib, ... }: {
-          imports = selectedModules.home;
+          imports = selectedModules.home ++ [ ../../hosts/hermes/aerospace.nix ];
           home.homeDirectory = lib.mkForce "/Users/guibi";
           programs.git.signing.key = "5E5CABB6D17CFB3E";
         };
