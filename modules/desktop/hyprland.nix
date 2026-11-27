@@ -1,5 +1,6 @@
-{ inputs, ... }: {
-  config.desktop.home = { lib, ... }: {
+{ inputs, ... }:
+{
+  config.desktop.home = { lib, pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
 
@@ -57,6 +58,10 @@
             focus_on_activate = true;
             disable_hyprland_logo = true;
             disable_splash_rendering = true;
+          };
+
+          ecosystem = {
+            enforce_permissions = true;
           };
 
           xwayland = {
@@ -122,12 +127,15 @@
           }
         ];
 
-        layer_rule = [
+        permission = [
           {
-            match.namespace = "vicinae";
-            ignore_alpha = 0;
-            no_anim = true;
-            blur = true;
+            binary = "^${
+              lib.escapeRegex (
+                lib.getExe inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
+              )
+            }$";
+            type = "screencopy";
+            mode = "allow";
           }
         ];
 

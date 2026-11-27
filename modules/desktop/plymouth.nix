@@ -1,15 +1,16 @@
 { ... }: {
-  config.desktop.nixos = { pkgs, ... }:
+  config.desktop.nixos =
+    { pkgs, ... }:
     let
       themeName = "hyprlock";
       theme = pkgs.runCommand "plymouth-theme-${themeName}" { } ''
         themeDir="$out/share/plymouth/themes/${themeName}"
         mkdir -p "$themeDir"
-        cp ${./plymouth-theme/wallpaper.png} "$themeDir/wallpaper.png"
-        cp ${./plymouth-theme/progress_box.png} "$themeDir/progress_box.png"
-        cp ${./plymouth-theme/progress_bar.png} "$themeDir/progress_bar.png"
-        cp ${./plymouth-theme/input-field.png} "$themeDir/input-field.png"
-        cp ${./plymouth-theme/theme.script} "$themeDir/${themeName}.script"
+        cp ${./assets/wallpaper.png} "$themeDir/wallpaper.png"
+        cp ${./assets/plymouth-theme/progress_box.png} "$themeDir/progress_box.png"
+        cp ${./assets/plymouth-theme/progress_bar.png} "$themeDir/progress_bar.png"
+        cp ${./assets/plymouth-theme/input-field.png} "$themeDir/input-field.png"
+        cp ${./assets/plymouth-theme/theme.script} "$themeDir/${themeName}.script"
         cat > "$themeDir/${themeName}.plymouth" <<EOF
         [Plymouth Theme]
         ModuleName=script

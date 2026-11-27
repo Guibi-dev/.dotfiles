@@ -19,6 +19,8 @@
     cme.url = "github:Guibi1/cme";
     cme.inputs.nixpkgs.follows = "nixpkgs";
     hyprland.url = "github:hyprwm/Hyprland";
+    noctalia.url = "github:noctalia-dev/noctalia";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
     ponytail.url = "github:DietrichGebert/ponytail";
     ponytail.flake = false;

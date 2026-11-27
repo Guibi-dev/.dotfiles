@@ -4,11 +4,14 @@
       enable = true;
 
       settings = {
-        general.ignore_empty_input = true;
+        general = {
+          ignore_empty_input = true;
+          disable_screencopy = true;
+        };
 
         background = [
           {
-            path = "~/Images/wallpaper.png";
+            path = "${./assets/wallpaper.png}";
           }
         ];
 
