@@ -84,6 +84,15 @@
             }
           ];
 
+          on = [
+            {
+              _args = [
+                "hyprland.start"
+                (lib.generators.mkLuaInline "function() hl.exec_cmd('runapp discord') end")
+              ];
+            }
+          ];
+
           bind = [
             {
               _args = [

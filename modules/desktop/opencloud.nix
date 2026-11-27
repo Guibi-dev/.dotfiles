@@ -62,5 +62,16 @@
         }))
         opencloud-desktop-shell-integration-resources
       ];
+
+      wayland.windowManager.hyprland.settings = {
+        on = [
+          {
+            _args = [
+              "hyprland.start"
+              (lib.generators.mkLuaInline "function() hl.exec_cmd('runapp opencloud') end")
+            ];
+          }
+        ];
+      };
     };
 }
