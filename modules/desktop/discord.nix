@@ -74,19 +74,30 @@
         })
       ];
 
-      wayland.windowManager.hyprland.settings = {
-        window_rule = [
-          {
-            name = "discord-dedicated-workspace";
-            match.class = "discord";
-            workspace = "name:D";
-          }
-        ];
+      wayland.windowManager.hyprland = {
+        settings = {
+          window_rule = [
+            {
+              name = "discord-dedicated-workspace";
+              match.class = "discord";
+              workspace = "name:D";
+            }
+          ];
 
-        bind = [
+          bind = [
+            {
+              _args = [
+                "MOD3 + D"
+                (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'name:D' })")
+              ];
+            }
+          ];
+        };
+
+        submaps.edit.settings.bind = [
           {
             _args = [
-              "MOD3 + D"
+              "D"
               (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'name:D' })")
             ];
           }
