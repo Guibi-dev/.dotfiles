@@ -16,7 +16,6 @@
       role = "server";
       clusterInit = true;
       extraFlags = [
-        "--service-node-port-range=27000-30000"
         "--write-kubeconfig-group=wheel"
         "--write-kubeconfig-mode=0640"
       ];
