@@ -4,13 +4,13 @@
     let
       openvfs = pkgs.stdenv.mkDerivation (_: {
         pname = "openvfs";
-        version = "0.1.0-unstable-2026-11-05";
+        version = "0.1.0-unstable-2026-11-09";
 
         src = pkgs.fetchFromGitHub {
           owner = "opencloud-eu";
           repo = "openvfs";
-          rev = "c20c0fe4925607cb835a2d98f29632e954c558dd";
-          hash = "sha256-O/or88niQACm7oA9MGqHZe+cw9XTAzUKhfkBg3fGUz8=";
+          rev = "e3ea395145da8cfa4d16609310300982a4aeba6b";
+          hash = "sha256-pGBpWcDqKeGT8W8g84RLdKXjYyFV9AAwH/645CrPCw0=";
         };
 
         nativeBuildInputs = with pkgs; [
@@ -46,19 +46,12 @@
     {
       home.packages = with pkgs; [
         (opencloud-desktop.overrideAttrs (attrs: {
-          version = "4.0.0-unstable-2026-11-05";
-          src = pkgs.fetchFromGitHub {
-            owner = "opencloud-eu";
-            repo = "desktop";
-            rev = "14976391df36fe7174f4cdffeff022f6fedd7213";
-            hash = "sha256-5wVxbQ5rpQbIjwAXVPbAkWn/PY+BxgPjvBFVilAtXPI=";
-          };
           buildInputs = attrs.buildInputs ++ [ openvfs ];
           cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [
+            (lib.cmakeFeature "VIRTUAL_FILE_SYSTEM_PLUGINS" "off;openvfs")
+            (lib.cmakeBool "CMAKE_REQUIRE_FIND_PACKAGE_OpenVFS" true)
             (lib.cmakeFeature "OpenVFS_DIR" "${lib.getLib openvfs}/lib/cmake/openvfs")
           ];
-          doInstallCheck = false;
-          nativeInstallCheckInputs = [ ];
         }))
         opencloud-desktop-shell-integration-resources
       ];
