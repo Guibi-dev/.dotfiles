@@ -7,7 +7,7 @@
         user.email = "laurent@guibi.dev";
         signing.behavior = "own";
         signing.backend = "gpg";
-        git.sign-on-push = true;
+        revsets.git-sign-on-push = "~signed() & mine()";
         git.colocate = true;
         ui.editor = "${
           lib.getExe inputs.cme.packages.${pkgs.stdenv.hostPlatform.system}.default

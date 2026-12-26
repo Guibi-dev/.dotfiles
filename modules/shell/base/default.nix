@@ -16,8 +16,6 @@
       jq
       socat
       xdg-utils
-      ripgrep
-      fd
     ];
   };
 

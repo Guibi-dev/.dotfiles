@@ -14,6 +14,8 @@
       mosh
       hyperfine
       tokei
+      ripgrep
+      fd
 
       # TypeScript
       bun
@@ -26,7 +28,6 @@
       go
 
       # Nix
-      nixd
       nil
 
       # Python
