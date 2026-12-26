@@ -59,6 +59,7 @@
   config.server.k3s.home = { lib, pkgs, ... }: {
     programs.mcp.servers.k8s = {
       command = lib.getExe pkgs.mcp-k8s-go;
+      env.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
     };
   };
 }
